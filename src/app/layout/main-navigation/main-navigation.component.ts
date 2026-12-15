@@ -5,8 +5,6 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './main-navigation.component.html',
-  styleUrl: './main-navigation.component.scss'
+  styleUrl: './main-navigation.component.scss',
 })
-export class MainNavigationComponent {
-
-}
+export class MainNavigationComponent {}
