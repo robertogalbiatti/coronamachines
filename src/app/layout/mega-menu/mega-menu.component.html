@@ -1,1 +1,56 @@
-<p>mega-menu works!</p>
+@if (isOpen) {
+  <div class="mega-menu-overlay" (click)="closeMenu()">
+    <section
+      class="mega-menu"
+      (click)="$event.stopPropagation()"
+      aria-label="Menu de navegação"
+    >
+      <div class="mega-menu-content">
+        @if (activeCategory === "A Empresa") {
+          <div class="menu-column">
+            <h3>A Empresa</h3>
+            <a href="#empresa">Quem somos</a>
+            <a href="#estrutura">Nossa estrutura</a>
+            <a href="#qualidade">Qualidade</a>
+          </div>
+        }
+
+        @if (activeCategory === "Tecnologia") {
+          <div class="menu-column">
+            <h3>Tecnologia</h3>
+            <a href="#tratamento-corona">O que é tratamento Corona?</a>
+            <a href="#funcionamento">Como funciona</a>
+            <a href="#beneficios">Benefícios do tratamento</a>
+          </div>
+        }
+
+        @if (activeCategory === "Soluções") {
+          <div class="menu-column">
+            <h3>Soluções</h3>
+            <a href="#filmes-plasticos">Tratamento de filmes plásticos</a>
+            <a href="#superficies">Tratamento de superfícies</a>
+            <a href="#aplicacoes">Aplicações industriais</a>
+          </div>
+        }
+
+        @if (activeCategory === "Segmentos") {
+          <div class="menu-column">
+            <h3>Segmentos</h3>
+            <a href="#embalagens">Embalagens flexíveis</a>
+            <a href="#grafica">Indústria gráfica</a>
+            <a href="#plasticos">Transformação de plásticos</a>
+          </div>
+        }
+
+        @if (activeCategory === "Suporte") {
+          <div class="menu-column">
+            <h3>Suporte</h3>
+            <a href="#suporte-tecnico">Suporte técnico</a>
+            <a href="#faq">Dúvidas frequentes</a>
+            <a href="#contato">Solicitar orçamento</a>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+}

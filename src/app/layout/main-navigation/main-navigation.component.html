@@ -1,17 +1,33 @@
 <header class="main-navigation">
   <div class="navigation-container">
     <a class="brand" href="/" aria-label="Corona Machines - Início">
-      <img src="assets/logo/corona-machines.jpg" />
+      <img src="/assets/logo/corona-machines.jpg" alt="Corona Machines" />
     </a>
 
     <nav class="main-menu" aria-label="Navegação principal">
-      <a href="#empresa">A Empresa</a>
-      <a href="#tecnologia">Tecnologia</a>
-      <a href="#solucoes">Soluções</a>
-      <a href="#segmentos">Segmentos</a>
-      <a href="#suporte">Suporte</a>
+      <button type="button" (click)="megaMenu.toggleMenu('A Empresa')">
+        A Empresa
+      </button>
+
+      <button type="button" (click)="megaMenu.toggleMenu('Tecnologia')">
+        Tecnologia
+      </button>
+
+      <button type="button" (click)="megaMenu.toggleMenu('Soluções')">
+        Soluções
+      </button>
+
+      <button type="button" (click)="megaMenu.toggleMenu('Segmentos')">
+        Segmentos
+      </button>
+
+      <button type="button" (click)="megaMenu.toggleMenu('Suporte')">
+        Suporte
+      </button>
     </nav>
 
     <a class="quote-button" href="#contato"> Solicitar orçamento </a>
   </div>
+
+  <app-mega-menu #megaMenu />
 </header>
