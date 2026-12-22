@@ -1,0 +1,47 @@
+<div
+  class="mega-menu-overlay"
+  [class.open]="isOpen"
+  [attr.aria-hidden]="!isOpen"
+  [inert]="!isOpen"
+  (click)="closeMenu()"
+>
+  <section
+    class="mega-menu"
+    (click)="$event.stopPropagation()"
+    aria-label="Menu de navegação"
+  >
+    <div class="mega-menu-content">
+      <div class="menu-navigation">
+        <div class="menu-column">
+          <span class="menu-eyebrow">EXPLORE</span>
+
+          <h3>{{ activeCategory }}</h3>
+
+          @for (item of menuItems[activeCategory]; track item) {
+            <a href="#" (click)="closeMenu()">
+              {{ item }}
+              <span class="menu-arrow">→</span>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="menu-feature">
+        <div class="feature-content">
+          <span>TECNOLOGIA E INOVAÇÃO</span>
+
+          <h4>Transformando superfícies em novas possibilidades.</h4>
+
+          <p>
+            Conheça as tecnologias e soluções da Corona Machines para a
+            indústria.
+          </p>
+
+          <a href="#tecnologia" (click)="closeMenu()">
+            Conheça nossa tecnologia →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

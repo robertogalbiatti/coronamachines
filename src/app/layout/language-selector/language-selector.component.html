@@ -1,0 +1,33 @@
+<div class="language-selector">
+  <button
+    class="language-button"
+    type="button"
+    (click)="toggleDropdown()"
+    [attr.aria-expanded]="isOpen"
+    aria-label="Selecionar idioma"
+  >
+    <span class="language-label">{{ selectedLanguage }}</span>
+
+    <span class="chevron" [class.rotated]="isOpen">⌄</span>
+  </button>
+
+  @if (isOpen) {
+    <div class="language-dropdown">
+      <button
+        type="button"
+        (click)="selectLanguage('PT-BR')"
+        [class.active]="selectedLanguage === 'PT-BR'"
+      >
+        Português
+      </button>
+
+      <button
+        type="button"
+        (click)="selectLanguage('EN')"
+        [class.active]="selectedLanguage === 'EN'"
+      >
+        English
+      </button>
+    </div>
+  }
+</div>

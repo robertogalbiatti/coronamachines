@@ -1,0 +1,78 @@
+<header class="main-navigation">
+  <div class="navigation-container">
+    <a class="brand" href="/" aria-label="Corona Machines - Início">
+      <img src="/assets/logo/corona-machines.jpg" alt="Corona Machines" />
+    </a>
+
+    <nav class="main-menu" aria-label="Navegação principal">
+      <button
+        type="button"
+        [class.active]="
+          megaMenu.activeCategory === 'A Empresa' && megaMenu.isOpen
+        "
+        [attr.aria-expanded]="
+          megaMenu.activeCategory === 'A Empresa' && megaMenu.isOpen
+        "
+        (click)="megaMenu.toggleMenu('A Empresa')"
+      >
+        A Empresa
+      </button>
+
+      <button
+        type="button"
+        [class.active]="
+          megaMenu.activeCategory === 'Tecnologia' && megaMenu.isOpen
+        "
+        [attr.aria-expanded]="
+          megaMenu.activeCategory === 'Tecnologia' && megaMenu.isOpen
+        "
+        (click)="megaMenu.toggleMenu('Tecnologia')"
+      >
+        Tecnologia
+      </button>
+
+      <button
+        type="button"
+        [class.active]="
+          megaMenu.activeCategory === 'Soluções' && megaMenu.isOpen
+        "
+        [attr.aria-expanded]="
+          megaMenu.activeCategory === 'Soluções' && megaMenu.isOpen
+        "
+        (click)="megaMenu.toggleMenu('Soluções')"
+      >
+        Soluções
+      </button>
+
+      <button
+        type="button"
+        [class.active]="
+          megaMenu.activeCategory === 'Segmentos' && megaMenu.isOpen
+        "
+        [attr.aria-expanded]="
+          megaMenu.activeCategory === 'Segmentos' && megaMenu.isOpen
+        "
+        (click)="megaMenu.toggleMenu('Segmentos')"
+      >
+        Segmentos
+      </button>
+
+      <button
+        type="button"
+        [class.active]="
+          megaMenu.activeCategory === 'Suporte' && megaMenu.isOpen
+        "
+        [attr.aria-expanded]="
+          megaMenu.activeCategory === 'Suporte' && megaMenu.isOpen
+        "
+        (click)="megaMenu.toggleMenu('Suporte')"
+      >
+        Suporte
+      </button>
+    </nav>
+
+    <a class="quote-button" href="#contato"> Solicitar orçamento </a>
+  </div>
+
+  <app-mega-menu #megaMenu />
+</header>
