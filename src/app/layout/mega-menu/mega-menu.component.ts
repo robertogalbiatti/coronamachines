@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-mega-menu',
@@ -10,6 +10,26 @@ import { Component } from '@angular/core';
 export class MegaMenuComponent {
   isOpen = false;
   activeCategory = '';
+
+  readonly menuItems: Record<string, string[]> = {
+    'A Empresa': ['Quem somos', 'Nossa estrutura', 'Qualidade'],
+    Tecnologia: [
+      'O que é tratamento Corona?',
+      'Como funciona',
+      'Benefícios do tratamento',
+    ],
+    Soluções: [
+      'Tratamento de filmes plásticos',
+      'Tratamento de superfícies',
+      'Aplicações industriais',
+    ],
+    Segmentos: [
+      'Embalagens flexíveis',
+      'Indústria gráfica',
+      'Transformação de plásticos',
+    ],
+    Suporte: ['Suporte técnico', 'Dúvidas frequentes', 'Solicitar orçamento'],
+  };
 
   toggleMenu(category: string): void {
     if (this.activeCategory === category && this.isOpen) {
@@ -23,6 +43,10 @@ export class MegaMenuComponent {
 
   closeMenu(): void {
     this.isOpen = false;
-    this.activeCategory = '';
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMenu();
   }
 }
